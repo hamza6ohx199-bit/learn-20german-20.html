@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>برنامج تعلم الألمانية</title>
+    <style>
+        /* =========================================
+           إعدادات الألوان الأساسية للموقع
+           ========================================= */
+        :root {
+            --ger-black: #000000;
+            --ger-red: #DD0000;
+            --ger-gold: #FFCE00;
+            --light-bg: #f4f7f6;
+            --text-dark: #2c3e50;
+            --white: #ffffff;
+            --success: #28a745;
+            --danger: #dc3545;
+        }
+        
+        /* =========================================
+           تنسيق هيكل الصفحة العام
+           ========================================= */
+        body { 
+            font-family: 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif; 
+            background-color: var(--light-bg); 
+            margin: 0; 
+            padding: 0; 
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        
+        .german-flag-bar {
+            height: 15px;
+            width: 100%;
+            background: linear-gradient(to right, var(--ger-black) 33.33%, var(--ger-red) 33.33%, var(--ger-red) 66.66%, var(--ger-gold) 66.66%);
+        }
+
+        header { 
+            background-color: var(--white); 
+            text-align: center; 
+            padding: 40px 20px; 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            position: relative;
+        }
+        
+        h1 { 
+            margin: 0; 
+            color: var(--ger-black); 
+            font-size: 2.8em; 
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        header p { 
+            font-size: 1.3em; 
+            color: #555; 
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        /* تنسيق العداد الكلي في الـ Header */
+        .total-counter-badge {
+            display: inline-block;
+            background-color: var(--ger-gold);
+            color: var(--ger-black);
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-top: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            border: 2px solid var(--ger-black);
+        }
+        
+        .container { 
+            max-width: 1200px; 
+            margin: 40px auto; 
+            padding: 0 20px; 
+            flex-grow: 1;
+        }
+        
+        .section-title { 
+            text-align: center; 
+            margin-bottom: 40px; 
+            color: var(--text-dark); 
+            font-size: 2.2em;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 50%;
+            height: 4px;
+            background: var(--ger-red);
+            bottom: 0;
+            left: 25%;
+            border-radius: 2px;
+        }
+        
+        /* =========================================
+           تنسيق كروت الأقسام (التصنيفات)
+           ========================================= */
+        .categories { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); 
+            gap: 25px; 
+        }
+        
+        .card { 
+            background: var(--white); 
+            padding: 30px 20px; 
+            border-radius: 20px; 
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06); 
+            text-align: center; 
+            cursor: pointer; 
+            transition: transform 0.3s ease, box-shadow 0.3s ease; 
+            border-bottom: 5px solid var(--ger-gold);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .card:hover { 
+            transform: translateY(-10px); 
+            box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+            border-bottom: 5px solid var(--ger-red);
+        }
+        
+        .card h3 { 
+            color: var(--text-dark); 
+            margin-bottom: 15px; 
+            font-size: 1.6em; 
+        }
+
+        .card p {
+            background: var(--light-bg);
+            display: inline-block;
+            padding: 8px 15px;
+            border-radius: 20px;
+            color: var(--ger-red); 
+            margin: 0 0 15px 0; 
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        /* تنسيق عداد الكلمات داخل القسم */
+        .category-count-badge {
+            background-color: var(--text-dark);
+            color: var(--white);
+            font-size: 0.9em;
+            padding: 5px 15px;
+            border-radius: 12px;
+            font-weight: bold;
+        }
+
+        /* =========================================
+           تنسيق قسم الامتحان والإنجاز
+           ========================================= */
+        .progress-card {
+            background: var(--ger-black);
+            color: var(--white);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            max-width: 400px;
+            margin: 0 auto 40px auto;
+            border-bottom: 5px solid var(--ger-gold);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .progress-score {
+            font-size: 3em;
+            color: var(--ger-gold);
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .quiz-container {
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+            border-top: 5px solid var(--ger-red);
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            background-color: #e9ecef;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            height: 12px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background-color: var(--ger-red);
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .question-counter {
+            font-size: 1.2em;
+            color: #666;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .quiz-question {
+            font-size: 1.5em;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+        }
+
+        .quiz-question span {
+            color: var(--ger-red);
+            font-weight: bold;
+            font-size: 1.3em;
+            display: block;
+            margin-top: 15px;
+            padding: 10px;
+            background: var(--light-bg);
+            border-radius: 10px;
+        }
+
+        .quiz-options { display: flex; flex-direction: column; gap: 15px; margin-top: 30px; }
+
+        .quiz-btn {
+            background-color: var(--ger-black); color: var(--white); border: none;
+            padding: 15px 30px; border-radius: 10px; font-size: 1.2em; cursor: pointer;
+            transition: 0.3s; font-weight: bold; margin-top: 20px; display: inline-block;
+        }
+
+        .quiz-btn:hover { background-color: var(--ger-red); }
+
+        .option-btn {
+            background-color: var(--light-bg); color: var(--ger-black); border: 2px solid #ddd;
+            padding: 15px; border-radius: 10px; font-size: 1.3em; cursor: pointer;
+            transition: 0.3s; font-weight: bold; display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .option-btn:hover:not(:disabled) { border-color: var(--ger-gold); background-color: #fffdf0; }
+        .option-btn:disabled { cursor: not-allowed; opacity: 0.9; }
+        .correct-answer { background-color: #d4edda !important; border-color: var(--success) !important; color: #155724 !important; }
+        .wrong-answer { background-color: #f8d7da !important; border-color: var(--danger) !important; color: #721c24 !important; }
+
+        .inline-audio-btn {
+            background: none; border: none; font-size: 1.2em; cursor: pointer;
+            padding: 5px 10px; border-radius: 5px; transition: 0.2s;
+        }
+        .inline-audio-btn:hover { background-color: #e2e2e2; transform: scale(1.1); }
+
+        #quiz-feedback { margin-top: 20px; font-size: 1.2em; font-weight: bold; }
+        #next-btn-container { margin-top: 15px; }
+        
+        /* =========================================
+           تنسيق النافذة المنبثقة (Modal) والجمل
+           ========================================= */
+        .modal { 
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            background: rgba(0,0,0,0.6); backdrop-filter: blur(5px);
+            justify-content: center; align-items: center; z-index: 1000;
+        }
+        
+        .modal-content { 
+            background: var(--white); width: 90%; max-width: 850px; padding: 30px; 
+            border-radius: 20px; max-height: 85vh; overflow-y: auto; position: relative;
+            border-top: 8px solid var(--ger-red);
+        }
+        
+        .close-btn { position: absolute; top: 15px; left: 20px; font-size: 35px; cursor: pointer; color: #aaa; z-index: 10; }
+        .close-btn:hover { color: var(--ger-red); }
+        
+        .sentence-item { 
+            padding: 20px; border: 1px solid #eee; background-color: var(--white);
+            margin-bottom: 20px; border-radius: 12px; border-right: 5px solid var(--ger-gold);
+            display: flex; justify-content: space-between; align-items: flex-start; gap: 15px;
+        }
+        
+        .sentence-text-container { flex-grow: 1; display: grid; gap: 12px; }
+        
+        .german-text { font-weight: bold; font-size: 1.6em; direction: ltr; text-align: left; color: var(--ger-black); }
+        
+        /* تنسيق قسم تفكيك الكلمات */
+        .breakdown-group {
+            background-color: #fff9e6; border-right: 4px solid var(--ger-gold);
+            padding: 10px 15px; border-radius: 8px; font-size: 1.1em; color: #555;
+            line-height: 1.6;
+        }
+
+        .breakdown-group span { font-weight: bold; color: var(--ger-red); }
+
+        .pronunciation-group {
+            display: flex; flex-wrap: wrap; gap: 15px; background: #f8f9fa; padding: 10px; border-radius: 8px;
+        }
+        
+        .pronunciation-ar { color: #0056b3; font-size: 1.1em; font-weight: bold; }
+        .pronunciation-en { color: #d35400; font-size: 1.1em; font-weight: bold; direction: ltr; text-align: left;}
+        
+        .translation-group {
+            display: flex; flex-wrap: wrap; gap: 15px; border-top: 1px dashed #ccc; padding-top: 10px;
+        }
+
+        .arabic-text { color: #2c3e50; font-size: 1.2em; font-weight: bold; }
+        .english-text { color: #27ae60; font-size: 1.1em; font-weight: bold; direction: ltr; text-align: left; }
+        
+        .speak-btn {
+            background-color: var(--light-bg); border: 2px solid var(--ger-gold); border-radius: 50%;
+            width: 50px; height: 50px; font-size: 1.4em; cursor: pointer; display: flex;
+            justify-content: center; align-items: center; flex-shrink: 0; margin-top: 5px;
+        }
+        .speak-btn:hover { background-color: var(--ger-gold); transform: scale(1.1); }
+
+        /* =========================================
+           تنسيق نموذج إضافة الكلمات (Form)
+           ========================================= */
+        .form-group { margin-bottom: 15px; text-align: right; }
+        .form-group label { display: block; font-weight: bold; margin-bottom: 5px; color: var(--text-dark); }
+        .form-group input, .form-group select {
+            width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 8px;
+            font-size: 1.1em; font-family: inherit; box-sizing: border-box;
+        }
+        .form-group input:focus, .form-group select:focus {
+            outline: none; border-color: var(--ger-red); box-shadow: 0 0 5px rgba(221,0,0,0.3);
+        }
+
+        footer { text-align: center; padding: 20px; font-weight: bold; color: gold; background-color: var(--ger-black); margin-top: auto;}
+    </style>
+</head>
+<body>
+
+    <div class="german-flag-bar"></div>
+
+    <header>
+        <h1>🇩🇪 برنامج تعلم الألمانية</h1>
+        <p>طريقك لإتقان اللغة الألمانية خطوة بخطوة</p>
+        <div class="total-counter-badge">
+            إجمالي الكلمات والجمل: <span id="global-count">0</span>
+        </div>
+    </header>
+
+    <div class="container">
+        <div style="text-align: center;">
+            <h2 class="section-title">التصنيفات الرئيسية</h2>
+        </div>
+        <div class="categories" id="categories-container"></div>
+
+        <br>
+        
+        <div style="text-align: center; margin: 30px 0;">
+            <button class="quiz-btn" onclick="openAddWordModal()" style="background-color: var(--ger-gold); color: var(--ger-black); border: 2px solid var(--ger-black);">
+                ➕ إضافة جملة جديدة (قاموسي)
+            </button>
+        </div>
+
+        <br><br>
+
+        <div style="text-align: center;">
+            <h2 class="section-title">🏆 اختبر مستواك (تحدي الـ 50 سؤال)</h2>
+        </div>
+
+        <div class="progress-card">
+            <h3>الرصيد الإجمالي للإجابات الصحيحة</h3>
+            <div class="progress-score" id="score-display">0</div>
+        </div>
+
+        <div class="quiz-container">
+            <div id="quiz-content">
+                <p class="quiz-question">مستعد لتحدي الـ 50 سؤال؟</p>
+                <button class="quiz-btn" id="quiz-start-btn" onclick="startQuizSession()">ابدأ التحدي الآن 🚀</button>
+            </div>
+            <div class="progress-bar-container" style="display: none;" id="quiz-progress-container">
+                <div class="progress-bar-fill" id="quiz-progress-fill"></div>
+            </div>
+            
+            <div id="quiz-options" class="quiz-options"></div>
+            <div id="quiz-feedback"></div>
+            <div id="next-btn-container"></div>
+        </div>
+    </div>
+
+    <div class="modal" id="sentences-modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 id="modal-title" style="text-align: center; color: var(--ger-black); border-bottom: 3px solid var(--light-bg); padding-bottom: 15px;"></h2>
+            <div id="sentences-list"></div>
+        </div>
+    </div>
+
+    <div class="modal" id="add-word-modal">
+        <div class="modal-content" style="max-width: 600px;">
+            <span class="close-btn" onclick="closeAddWordModal()">&times;</span>
+            <h2 style="text-align: center; color: var(--ger-black); border-bottom: 3px solid var(--light-bg); padding-bottom: 15px;">
+                ➕ إضافة جملة للقاموس
+            </h2>
+            <form id="add-word-form" onsubmit="submitNewWord(event)">
+                <div class="form-group">
+                    <label>القسم (التصنيف):</label>
+                    <select id="new-category" required></select>
+                </div>
+                <div class="form-group">
+                    <label>🇩🇪 الجملة بالألمانية:</label>
+                    <input type="text" id="new-de" placeholder="مثال: Ich bin ein Schüler" required dir="ltr">
+                </div>
+                <div class="form-group">
+                    <label>🧩 تفكيك الكلمات (Word Breakdown):</label>
+                    <input type="text" id="new-breakdown" placeholder="مثال: Ich = أنا | bin = أكون | ein = أداة نكرة | Schüler = طالب" required>
+                </div>
+                <div class="form-group">
+                    <label>🗣️ النطق بالعربي:</label>
+                    <input type="text" id="new-pron-ar" placeholder="مثال: إيش بين أين شولر" required>
+                </div>
+                <div class="form-group">
+                    <label>🗣️ النطق بالإنجليزي (Phonetics):</label>
+                    <input type="text" id="new-pron-en" placeholder="مثال: Ish bin ine shoo-ler" required dir="ltr">
+                </div>
+                <div class="form-group">
+                    <label>🇪🇬 الترجمة بالعربي:</label>
+                    <input type="text" id="new-ar" placeholder="مثال: أنا طالب" required>
+                </div>
+                <div class="form-group">
+                    <label>🇬🇧 الترجمة بالإنجليزي:</label>
+                    <input type="text" id="new-en" placeholder="مثال: I am a student" required dir="ltr">
+                </div>
+                <button type="submit" class="quiz-btn" style="width: 100%;">حفظ وإضافة للقاموس ✅</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>made by Hamza</footer>
+
+    <script>
+        /* =========================================
+           إعدادات الصوت (Text-to-Speech)
+           ========================================= */
+        let germanVoice = null;
+        function loadVoices() {
+            let voices = window.speechSynthesis.getVoices();
+            germanVoice = voices.find(v => v.lang.includes('de')) || voices[0];
+        }
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.onvoiceschanged = loadVoices;
+            loadVoices();
+        }
+
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                let utterance = new SpeechSynthesisUtterance(text);
+                if (germanVoice) utterance.voice = germanVoice;
+                utterance.lang = 'de-DE'; 
+                utterance.rate = 0.85; 
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        /* =========================================
+           قاعدة البيانات الشاملة (مضاف إليها التفكيك)
+           ========================================= */
+        const data = {
+            "greetings": {
+                title: "التعارف والتحيات 👋",
+                sentences: [
+                    { de: "Guten Morgen", breakdown: "Guten = جيد | Morgen = صباح", pron_ar: "جوتن مورجن", pron_en: "Goo-ten Mor-gen", ar: "صباح الخير", en: "Good morning" },
+                    { de: "Guten Abend", breakdown: "Guten = جيد | Abend = مساء", pron_ar: "جوتن آبند", pron_en: "Goo-ten Ah-bent", ar: "مساء الخير", en: "Good evening" },
+                    { de: "Gute Nacht", breakdown: "Gute = جيدة | Nacht = ليلة", pron_ar: "جوته ناخت", pron_en: "Goo-teh Nakht", ar: "تصبح على خير", en: "Good night" },
+                    { de: "Wie heißen Sie?", breakdown: "Wie = كيف | heißen = تُدعى | Sie = حضرتك", pron_ar: "في هايسن زي؟", pron_en: "Vee hy-sen zee?", ar: "ما اسم حضرتك؟", en: "What is your name?" },
+                    { de: "Freut mich, Sie kennenzulernen", breakdown: "Freut = يُسعد | mich = ني (أنا) | Sie = حضرتك | kennenzulernen = بالتعرف على", pron_ar: "فرويت ميش، زي كينين ليرنين", pron_en: "Froyt mish, zee ken-nen-tsoo-lair-nen", ar: "سعدت بلقائك", en: "Nice to meet you" },
+                    { de: "Wie geht es Ihnen?", breakdown: "Wie = كيف | geht = يذهب/يسير | es = هو (للمحايد) | Ihnen = لحضرتك", pron_ar: "في جيت إس إينين؟", pron_en: "Vee gate es ee-nen?", ar: "كيف حال حضرتك؟", en: "How are you?" },
+                    { de: "Mir geht es gut, danke", breakdown: "Mir = لي | geht = يذهب/يسير | es = هو | gut = جيد | danke = شكراً", pron_ar: "مير جيت إس جوت، دانكه", pron_en: "Meer gate es goot, dahn-keh", ar: "أنا بخير، شكراً", en: "I am fine, thank you" },
+                    { de: "Auf Wiedersehen", breakdown: "Auf = إلى | Wiedersehen = اللقاء/الرؤية مجدداً", pron_ar: "أوف فيدرزين", pron_en: "Ouf vee-der-zane", ar: "إلى اللقاء", en: "Goodbye" },
+                    { de: "Tschüss", breakdown: "Tschüss = وداعاً (غير رسمية)", pron_ar: "تشوس", pron_en: "Choos", ar: "وداعاً", en: "Bye" },
+                    { de: "Bis bald", breakdown: "Bis = حتى | bald = قريباً", pron_ar: "بيس بالد", pron_en: "Bis bahlt", ar: "أراك قريباً", en: "See you soon" },
+                    { de: "Entschuldigung", breakdown: "Entschuldigung = معذرة/عذراً", pron_ar: "إنتشولديجونج", pron_en: "Ent-shool-dee-goong", ar: "معذرة / عذراً", en: "Excuse me" },
+                    { de: "Ja, bitte", breakdown: "Ja = نعم | bitte = من فضلك", pron_ar: "يا، بيته", pron_en: "Yah, bit-teh", ar: "نعم، من فضلك", en: "Yes, please" },
+                    { de: "Nein, danke", breakdown: "Nein = لا | danke = شكراً", pron_ar: "ناين، دانكه", pron_en: "Nine, dahn-keh", ar: "لا، شكراً", en: "No, thank you" },
+                    
+                // التحيات الرسمية وغير الرسمية (1-50)
+    { de: "Hallo!", ar: "مرحباً!" },
+    { de: "Guten Morgen!", ar: "صباح الخير!" },
+    { de: "Guten Tag!", ar: "طاب يومك / نهارك سعيد!" },
+    { de: "Guten Abend!", ar: "مساء الخير!" },
+    { de: "Grüß Gott!", ar: "تحية طيبة (تستخدم في جنوب ألمانيا)!" },
+    { de: "Moin Moin!", ar: "مرحباً (تستخدم في شمال ألمانيا)!" },
+    { de: "Wie geht es dir?", ar: "كيف حالك؟" },
+    { de: "Wie geht es Ihnen?", ar: "كيف حال سيادتكم؟ (رسمي)" },
+    { de: "Mir geht es gut, danke.", ar: "أنا بخير، شكراً." },
+    { de: "Sehr gut, und dir?", ar: "جيد جداً، وأنت؟" },
+    { de: "Es geht so.", ar: "الحال ماشي (نص نص)." },
+    { de: "Nicht so gut.", ar: "لست بخير تماماً." },
+    { de: "Was ist los?", ar: "ماذا هناك؟ / ماذا يحدث؟" },
+    { de: "Wie läuft's?", ar: "كيف تجري الأمور؟" },
+    { de: "Alles bestens!", ar: "كل شيء على ما يرام!" },
+    { de: "Schön dich zu sehen!", ar: "سعيد برؤيتك!" },
+    { de: "Lange nicht gesehen!", ar: "لم نرك منذ فترة طويلة!" },
+    { de: "Freut mich sehr.", ar: "أنا سعيد جداً (بذلك)." },
+    { de: "Herzlich willkommen!", ar: "أهلاً وسهلاً بك!" },
+    { de: "Wie war dein Tag?", ar: "كيف كان يومك؟" },
+    { de: "Schön, dich kennenzulernen.", ar: "سعيد بالتعرف عليك." },
+    { de: "Gleichfalls.", ar: "وبالمثل / وأنا أيضاً." },
+    { de: "Hallo zusammen!", ar: "مرحباً بالجميع!" },
+    { de: "Hi Leute!", ar: "أهلاً يا شباب!" },
+    { de: "Na, alles klar?", ar: "ها، كل شيء تمام؟" },
+    { de: "Wie geht's, wie steht's?", ar: "كيف الحال والأحوال؟" },
+    { de: "Nichts Neues.", ar: "لا جديد." },
+    { de: "Wie immer.", ar: "كالمعتاد." },
+    { de: "Ich freue mich, Sie zu sehen.", ar: "يسعدني رؤية حضرتك." },
+    { de: "Ganz meinerseits.", ar: "من دواعي سروري." },
+
+    // جمل الوداع (51-100)
+    { de: "Auf Wiedersehen!", ar: "إلى اللقاء! (رسمي)" },
+    { de: "Tschüss!", ar: "سلام / وداعاً! (غير رسمي)" },
+    { de: "Bis bald!", ar: "أراك قريباً!" },
+    { de: "Bis später!", ar: "أراك لاحقاً!" },
+    { de: "Bis morgen!", ar: "أراك غداً!" },
+    { de: "Bis nächste Woche!", ar: "أراك الأسبوع القادم!" },
+    { de: "Schönen Tag noch!", ar: "أتمنى لك بقية يوم سعيدة!" },
+    { de: "Schönes Wochenende!", ar: "عطلة نهاية أسبوع سعيدة!" },
+    { de: "Gute Nacht!", ar: "تصبح على خير!" },
+    { de: "Schlaf gut!", ar: "نم جيداً!" },
+    { de: "Mach's gut!", ar: "رافقتك السلامة / اعتنِ بنفسك!" },
+    { de: "Wir hören uns!", ar: "سنبقى على تواصل!" },
+    { de: "Schreiben Sie mir!", ar: "راسلني! (رسمي)" },
+    { de: "Ruf mich an!", ar: "اتصل بي!" },
+    { de: "Ich muss jetzt gehen.", ar: "يجب أن أذهب الآن." },
+    { de: "Kommen Sie gut nach Hause.", ar: "أتمنى لك عودة آمنة للمنزل." },
+    { de: "Viel Spaß!", ar: "استمتع بوقتك!" },
+    { de: "Pass auf dich auf!", ar: "انتبه لنفسك!" },
+    { de: "Alles Gute!", ar: "كل التوفيق!" },
+    { de: "Grüß deine Familie!", ar: "سلم على عائلتك!" },
+
+    // جمل الشكر والاعتذار والردود (101-150)
+    { de: "Vielen Dank!", ar: "شكراً جزيلاً!" },
+    { de: "Herzlichen Dank!", ar: "خالص الشكر!" },
+    { de: "Danke für alles.", ar: "شكراً على كل شيء." },
+    { de: "Danke für Ihre Hilfe.", ar: "شكراً لمساعدة حضرتك." },
+    { de: "Das ist sehr nett von dir.", ar: "هذا لطيف جداً منك." },
+    { de: "Nichts zu danken.", ar: "لا داعي للشكر." },
+    { de: "Gerne geschehen.", ar: "على الرحب والسعة." },
+    { de: "Keine Ursache.", ar: "لا عليك." },
+    { de: "Entschuldigung!", ar: "عذراً / المعذرة!" },
+    { de: "Es tut mir leid.", ar: "أنا آسف." },
+    { de: "Verzeihung.", ar: "سامحني / العفو." },
+    { de: "Kein Problem.", ar: "لا مشكلة." },
+    { de: "Macht nichts.", ar: "لا بأس / لا يهم." },
+    { de: "Schon gut.", ar: "بأس / حصل خير." },
+    { de: "Darf ich stören?", ar: "هل يمكنني الإزعاج؟" },
+    { de: "Einen Augenblick, bitte.", ar: "لحظة واحدة من فضلك." },
+    { de: "Darf ich etwas fragen?", ar: "هل يسمح لي بسؤال؟" },
+    { de: "Selbstverständlich!", ar: "بالطبع / بديهي!" },
+    { de: "Natürlich!", ar: "بالطبع!" },
+    { de: "Vielleicht.", ar: "ربما." },
+
+    // التمنيات والمناسبات (151-200)
+    { de: "Alles Gute zum Geburtstag!", ar: "عيد ميلاد سعيد!" },
+    { de: "Herzlichen Glückwunsch!", ar: "تهانينا الحارة!" },
+    { de: "Frohe Ostern!", ar: "عيد فصح سعيد!" },
+    { de: "Frohe Weihnachten!", ar: "عيد ميلاد مجيد!" },
+    { de: "Ein glückliches neues Jahr!", ar: "سنة جديدة سعيدة!" },
+    { de: "Viel Erfolg!", ar: "الكثير من النجاح!" },
+    { de: "Viel Glück!", ar: "حظاً سعيداً!" },
+    { de: "Gute Besserung!", ar: "بالشفاء العاجل!" },
+    { de: "Gesundheit!", ar: "يرحمكم الله (تقال عند العطس)!" },
+    { de: "Gute Reise!", ar: "رحلة سعيدة!" },
+    { de: "Komm heil zurück!", ar: "عد سالماً!" },
+    { de: "Ich drücke dir die Daumen!", ar: "سأبقي أصابعي متقاطعة من أجلك (للتمني بالحظ)!" },
+    { de: "Schöne Ferien!", ar: "إجازة سعيدة!" },
+    { de: "Viel Vergnügen!", ar: "استمتاعاً كبيراً!" },
+    { de: "Hals- und Beinbruch!", ar: "حظاً سعيداً (تعبير اصطلاحي للمخاطرة)!" },
+    { de: "Auf Ihr Wohl!", ar: "في صحتك! (رسمي)" },
+    { de: "Ein Prosit!", ar: "في صحتك!" },
+    { de: "Willkommen zurück!", ar: "أهلاً بعودتك!" },
+    { de: "Lass dich feiern!", ar: "استمتع بيومك الخاص!" },
+    { de: "Guten Flug!", ar: "رحلة طيران سعيدة!" },
+    { de: "Toll gemacht!", ar: "عمل رائع!" },
+    { de: "Ich bin stolz auf dich.", ar: "أنا فخور بك." },
+    { de: "Du hast es geschafft!", ar: "لقد فعلتها / نجحت!" },
+    { de: "Einen schönen Feierabend!", ar: "نهاية عمل سعيدة!" },
+    { de: "Hoffentlich klappt alles.", ar: "آمل أن يسير كل شيء على ما يرام." },
+    { de: "Gute Fahrt!", ar: "طريق السلامة!" },
+    { de: "Viel Spaß beim Lernen!", ar: "استمتع بالتعلم!" },
+    { de: "Bleib gesund!", ar: "ابقَ معافى!" },
+    { de: "Schöne Grüße an alle!", ar: "تحياتي للجميع!" },
+    { de: "Bis zum nächsten Mal!", ar: "إلى المرة القادمة!" },    
+                { de: "Sprechen Sie Englisch?", breakdown: "Sprechen = تتحدث | Sie = حضرتك | Englisch = الإنجليزية", pron_ar: "شبريشن زي إنجليش؟", pron_en: "Shpre-shen zee Eng-lish?", ar: "هل تتحدث الإنجليزية؟", en: "Do you speak English?" },
+                    { de: "Ich spreche ein bisschen Deutsch", breakdown: "Ich = أنا | spreche = أتحدث | ein = أداة نكرة | bisschen = القليل | Deutsch = الألمانية", pron_ar: "إيش شبريخه أين بيسشن دويتش", pron_en: "Ish shpre-sheh ine bis-shen Doych", ar: "أتحدث القليل من الألمانية", en: "I speak a little German" }
+                ]
+            },
+            "home": {
+                title: "في المنزل 🏠",
+                sentences: [
+                    { de: "Ich bin zu Hause", breakdown: "Ich = أنا | bin = أكون | zu = في | Hause = المنزل", pron_ar: "إيش بين تسو هاوزه", pron_en: "Ish bin tsoo how-zeh", ar: "أنا في المنزل", en: "I am at home" },
+                    { de: "Wo ist die Küche?", breakdown: "Wo = أين | ist = تكون | die = الـ | Küche = المطبخ", pron_ar: "فو إيست دي كوشه؟", pron_en: "Vo ist dee koo-sheh?", ar: "أين المطبخ؟", en: "Where is the kitchen?" },
+                    { de: "Das Wohnzimmer ist groß", breakdown: "Das = الـ (للمحايد) | Wohnzimmer = غرفة المعيشة | ist = تكون | groß = كبيرة", pron_ar: "داس فون تسيمر إيست جروس", pron_en: "Das vohn-tsim-mer ist gross", ar: "غرفة المعيشة كبيرة", en: "The living room is big" },
+                    { de: "Ich räume mein Zimmer auf", breakdown: "Ich = أنا | räume...auf = أرتب (فعل منفصل) | mein = لي (ملكي) | Zimmer = غرفة", pron_ar: "إيش رويْمه ماين تسيمر أوف", pron_en: "Ish roy-meh mine tsim-mer ouf", ar: "أنا أرتب غرفتي", en: "I clean up my room" },
+                    { de: "Das Bett ist sehr bequem", breakdown: "Das = الـ | Bett = السرير | ist = يكون | sehr = جداً | bequem = مريح", pron_ar: "داس بيت إيست زير بيكفيم", pron_en: "Das bet ist zair be-kwehm", ar: "السرير مريح جداً", en: "The bed is very comfortable" },
+                    { de: "Ich gehe jetzt schlafen", breakdown: "Ich = أنا | gehe = أذهب | jetzt = الآن | schlafen = للنوم", pron_ar: "إيش جيهه يتست شلافن", pron_en: "Ish geh-heh yetst shlah-fen", ar: "سأذهب للنوم الآن", en: "I am going to sleep now" },
+                    { de: "Mach bitte das Fenster zu", breakdown: "Mach...zu = أغلق (فعل منفصل) | bitte = من فضلك | das = الـ | Fenster = النافذة", pron_ar: "ماخ بيته داس فينستر تسو", pron_en: "Makh bit-teh das fen-ster tsoo", ar: "أغلق النافذة من فضلك", en: "Please close the window" },
+                    { de: "Wo ist mein Schlüssel?", breakdown: "Wo = أين | ist = يكون | mein = لي (ملكي) | Schlüssel = مفتاح", pron_ar: "فو إيست ماين شلوسيل؟", pron_en: "Vo ist mine shloos-sel?", ar: "أين مفتاحي؟", en: "Where are my keys?" },
+                    { de: "Ich wasche meine Hände", breakdown: "Ich = أنا | wasche = أغسل | meine = لي (للجمع) | Hände = أيدي", pron_ar: "إيش فاشه ماينى هينده", pron_en: "Ish vah-sheh my-neh hen-deh", ar: "أنا أغسل يدي", en: "I wash my hands" },
+                    { de: "Wir essen im Esszimmer", breakdown: "Wir = نحن | essen = نأكل | im = في الـ | Esszimmer = غرفة الطعام", pron_ar: "فير إيسن إم إيس تسيمر", pron_en: "Veer es-sen im es-tsim-mer", ar: "نحن نأكل في غرفة الطعام", en: "We eat in the dining room" },
+                    { de: "Das Licht ist an", breakdown: "Das = الـ | Licht = الضوء | ist = يكون | an = مشتعل/مفتوح", pron_ar: "داس ليشت إيست أن", pron_en: "Das likht ist an", ar: "الضوء مشتعل", en: "The light is on" },
+                  // أفراد العائلة والروابط (1-50)
+    { de: "Das ist meine Familie.", ar: "هذه هي عائلتي." },
+    { de: "Ich liebe meine Eltern.", ar: "أنا أحب والديّ." },
+    { de: "Mein Vater ist Lehrer.", ar: "أبي يعمل معلماً." },
+    { de: "Meine Mutter kocht sehr gut.", ar: "أمي تطبخ جيداً جداً." },
+    { de: "Hast du Geschwister?", ar: "هل لديك إخوة؟" },
+    { de: "Ich habe einen Bruder und zwei Schwestern.", ar: "لدي أخ واختان." },
+    { de: "Mein Bruder ist älter als ich.", ar: "أخي أكبر مني." },
+    { de: "Meine kleine Schwester ist süß.", ar: "أختي الصغيرة لطيفة." },
+    { de: "Wie heißen deine Großeltern?", ar: "ما أسماء أجدادك؟" },
+    { de: "Mein Opa erzählt tolle Geschichten.", ar: "جدي يحكي قصصاً رائعة." },
+    { de: "Meine Oma backt den besten Kuchen.", ar: "جدتي تخبز أفضل كعكة." },
+    { de: "Ich besuche meine Verwandten.", ar: "أنا أزور أقاربي." },
+    { de: "Mein Onkel wohnt in Berlin.", ar: "خالي/عمي يسكن في برلين." },
+    { de: "Meine Tante ist Ärztin.", ar: "خالتي/عمتي طبيبة." },
+    { de: "Ich habe viele Cousins.", ar: "لدي الكثير من أبناء العم/الخال." },
+    { de: "Wir feiern heute ein Familienfest.", ar: "نحن نحتفل اليوم بعيد عائلي." },
+    { de: "Bist du verheiratet?", ar: "هل أنت متزوج؟" },
+    { de: "Ich bin ledig.", ar: "أنا أعزب." },
+    { de: "Mein Cousin heißt Ahmed.", ar: "ابن عمي اسمه أحمد." },
+    { de: "Wir sind eine große Familie.", ar: "نحن عائلة كبيرة." },
+
+    // غرف المنزل ووصف المكان (51-100)
+    { de: "Mein Haus ist groß und hell.", ar: "منزلي كبير ومضيء." },
+    { de: "Ich wohne in einer Wohnung.", ar: "أنا أسكن في شقة." },
+    { de: "Die Wohnung liegt im zweiten Stock.", ar: "الشقة تقع في الطابق الثاني." },
+    { de: "Wo ist das Wohnzimmer?", ar: "أين غرفة المعيشة؟" },
+    { de: "Das Schlafzimmer ist gemütlich.", ar: "غرفة النوم مريحة." },
+    { de: "Die Küche ist modern.", ar: "المطبخ حديث." },
+    { de: "Das Badezimmer ist sauber.", ar: "الحمام نظيف." },
+    { de: "Wir haben einen kleinen Garten.", ar: "لدينا حديقة صغيرة." },
+    { de: "Das Kinderzimmer ist bunt.", ar: "غرفة الأطفال ملونة." },
+    { de: "Der Flur ist lang.", ar: "الممر (الطرقة) طويل." },
+    { de: "Wir haben einen Balkon.", ar: "لدينا شرفة (بلكونة)." },
+    { de: "Das Dach ist neu.", ar: "السقف/السطح جديد." },
+    { de: "Im Keller ist es dunkel.", ar: "القبو (البدروم) مظلم." },
+    { de: "Die Garage ist für das Auto.", ar: "المرآب للسيارة." },
+    { de: "Die Miete ist teuer.", ar: "الإيجار غالٍ." },
+    { de: "Ich suche ein Zimmer.", ar: "أنا أبحث عن غرفة." },
+    { de: "Das Haus hat viele Fenster.", ar: "المنزل به نوافذ كثيرة." },
+    { de: "Die Tür ist abgeschlossen.", ar: "الباب مقفل." },
+    { de: "Hier ist mein Schlüssel.", ar: "هذا هو مفتاحي." },
+    { de: "Komm rein!", ar: "تفضل بالدخول!" },
+
+    // الأثاث والأجهزة المنزلية (101-150)
+    { de: "Der Tisch ist aus Holz.", ar: "الطاولة مصنوعة من الخشب." },
+    { de: "Ich sitze auf dem Stuhl.", ar: "أنا أجلس على الكرسي." },
+    { de: "Das Sofa ist bequem.", ar: "الأريكة مريحة." },
+    { de: "Der Schrank ist voll.", ar: "الخزانة ممتلئة." },
+    { de: "Das Bett ist weich.", ar: "السرير ناعم." },
+    { de: "Das Regal ist für Bücher.", ar: "الرف مخصص للكتب." },
+    { de: "Der Teppich ist rot.", ar: "السجادة حمراء." },
+    { de: "Die Lampe ist hell.", ar: "المصباح ساطع." },
+    { de: "Der Fernseher ist groß.", ar: "التلفزيون كبير." },
+    { de: "Der Kühlschrank ist leer.", ar: "الثلاجة فارغة." },
+    { de: "Der Herd ist heiß.", ar: "الموقد ساخن." },
+    { de: "Die Waschmaschine läuft.", ar: "الغسالة تعمل." },
+    { de: "Ich brauche einen Staubsauger.", ar: "أحتاج مكنسة كهربائية." },
+    { de: "Die Mikrowelle ist praktisch.", ar: "الميكروويف عملي." },
+    { de: "Spül die Tassen ab.", ar: "اغسل الكؤوس." },
+    { de: "Der Spiegel hängt an der Wand.", ar: "المرآة معلقة على الحائط." },
+    { de: "Die Vorhänge sind blau.", ar: "الستائر زرقاء." },
+    { de: "Das Kissen ist auf dem Bett.", ar: "الوسادة على السرير." },
+    { de: "Hast du ein Bügeleisen?", ar: "هل لديك مكواة؟" },
+    { de: "Das Radio spielt Musik.", ar: "الراديو يعزف الموسيقى." },
+
+    // الأنشطة المنزلية والروتين (151-200)
+    { de: "Ich mache das Bett.", ar: "أنا أرتب السرير." },
+    { de: "Ich räume mein Zimmer auf.", ar: "أنا أرتب غرفتي." },
+    { de: "Ich putze das Haus.", ar: "أنا أنظف المنزل." },
+    { de: "Wir kochen zusammen das Abendessen.", ar: "نحن نطبخ العشاء معاً." },
+    { de: "Ich wasche die Wäsche.", ar: "أنا أغسل الملابس." },
+    { de: "Kannst du den Tisch decken?", ar: "هل يمكنك تجهيز الطاولة؟" },
+    { de: "Ich gieße die Blumen.", ar: "أنا أسقي الزهور." },
+    { de: "Wir sehen abends fern.", ar: "نحن نشاهد التلفاز مساءً." },
+    { de: "Ich gehe früh schlafen.", ar: "أنا أذهب للنوم مبكراً." },
+    { de: "Wir essen gemeinsam zu Mittag.", ar: "نحن نتناول الغداء سوياً." },
+    { de: "Ich mache die Tür zu.", ar: "أنا أغلق الباب." },
+    { de: "Mach bitte das Licht aus.", ar: "أطفئ الضوء من فضلك." },
+    { de: "Öffne das Fenster, bitte.", ar: "افتح النافذة من فضلك." },
+    { de: "Ich fühle mich hier zu Hause.", ar: "أشعر هنا أنني في منزلي." },
+    { de: "Besuch uns bald!", ar: "زرنا قريباً!" },
+    { de: "Wir ziehen nächsten Monat um.", ar: "سننتقل لمنزل آخر الشهر القادم." },
+    { de: "Das Haus hat einen Aufzug.", ar: "المنزل به مصعد." },
+    { de: "Die Nachbarn sind sehr nett.", ar: "الجيران لطيفون جداً." },
+    { de: "Es ist heute sehr ruhig im Haus.", ar: "الهدوء تام في المنزل اليوم." },
+    { de: "Willkommen in unserem Heim.", ar: "مرحباً بك في بيتنا." },
+                    { de: "Der Fernseher ist kaputt", breakdown: "Der = الـ | Fernseher = التلفاز | ist = يكون | kaputt = معطل/مكسور", pron_ar: "دير فيرنزيير إيست كابوت", pron_en: "Dare fairn-zay-er ist kah-poot", ar: "التلفاز معطل", en: "The TV is broken" }
+                ]
+            },
+            "restaurant": {
+                title: "المطاعم والأكل 🍽️",
+                sentences: [
+                    { de: "Die Speisekarte, bitte", breakdown: "Die = الـ | Speisekarte = قائمة الطعام | bitte = من فضلك", pron_ar: "دي شبيزكارتى، بيته", pron_en: "Dee shpy-zeh-kar-teh, bit-teh", ar: "قائمة الطعام، من فضلك", en: "The menu, please" },
+                    { de: "Ich möchte bitte bestellen", breakdown: "Ich = أنا | möchte = أريد/أرغب | bitte = من فضلك | bestellen = الطلب", pron_ar: "إيش موشتى بيته بيشتيلين", pron_en: "Ish mosh-teh bit-teh be-shtel-len", ar: "أريد أن أطلب من فضلك", en: "I would like to order, please" },
+                    { de: "Die Rechnung, bitte", breakdown: "Die = الـ | Rechnung = الفاتورة | bitte = من فضلك", pron_ar: "دي ريشنونج، بيته", pron_en: "Dee resh-noong, bit-teh", ar: "الفاتورة من فضلك", en: "The bill, please" },
+                    { de: "Das Essen ist sehr lecker", breakdown: "Das = الـ | Essen = الطعام | ist = يكون | sehr = جداً | lecker = لذيذ", pron_ar: "داس إيسن إيست زير ليكر", pron_en: "Das es-sen ist zair lek-ker", ar: "الطعام لذيذ جداً", en: "The food is very delicious" },
+                    { de: "Einen Tisch für zwei Personen, bitte", breakdown: "Einen = أداة نكرة | Tisch = طاولة | für = لـ | zwei = اثنان | Personen = أشخاص | bitte = من فضلك", pron_ar: "أينن تيش فور تسفاي بيرزونن، بيته", pron_en: "I-nen tish foor tsvy pair-zo-nen, bit-teh", ar: "طاولة لشخصين، من فضلك", en: "A table for two persons, please" },
+                    { de: "Was können Sie empfehlen?", breakdown: "Was = ماذا | können = تستطيع | Sie = حضرتك | empfehlen = تنصح/توصي", pron_ar: "فاس كونين زي إيمبفيلين؟", pron_en: "Vas kurn-nen zee emp-fay-len?", ar: "بماذا تنصح؟", en: "What can you recommend?" },
+                    { de: "Ich bin Vegetarier", breakdown: "Ich = أنا | bin = أكون | Vegetarier = نباتي", pron_ar: "إيش بين فيجيتاريير", pron_en: "Ish bin ve-ge-tah-ree-er", ar: "أنا نباتي", en: "I am vegetarian" },
+                    { de: "Kann ich bitte mit Karte zahlen?", breakdown: "Kann = هل أستطيع | ich = أنا | bitte = من فضلك | mit = بـ | Karte = بطاقة | zahlen = الدفع", pron_ar: "كان إيش بيته ميت كارته تسالن؟", pron_en: "Kan ish bit-teh mit kar-teh tsah-len?", ar: "هل يمكنني الدفع بالبطاقة؟", en: "Can I pay by card, please?" },
+                    { de: "Ein Glas Wasser, bitte", breakdown: "Ein = أداة نكرة | Glas = كأس/كوب | Wasser = ماء | bitte = من فضلك", pron_ar: "أين جلاس فاسر، بيته", pron_en: "Ine glahs vas-ser, bit-teh", ar: "كوب ماء، من فضلك", en: "A glass of water, please" },
+                    { de: "Ich habe großen Hunger", breakdown: "Ich = أنا | habe = أمتلك/عندي | großen = كبير | Hunger = جوع", pron_ar: "إيش هابه جروسن هونجر", pron_en: "Ish hah-beh gro-sen hoong-er", ar: "أنا جائع جداً", en: "I am very hungry" },
+                    { de: "Das schmeckt wunderbar", breakdown: "Das = هذا | schmeckt = طعمه/يتذوق | wunderbar = رائع/عجيب", pron_ar: "داس شميكت فوندر بار", pron_en: "Das shmekt voon-der-bahr", ar: "هذا طعمه رائع", en: "That tastes wonderful" },
+                   // حجز الطاولة والاستقبال (1-40)
+    { de: "Ich möchte einen Tisch am Fenster.", ar: "أريد طاولة بجانب النافذة." },
+    { de: "Haben Sie einen Tisch im Außenbereich?", ar: "هل لديكم طاولة في الخارج؟" },
+    { de: "Wir sind zu viert.", ar: "نحن أربعة أشخاص." },
+    { de: "Haben Sie heute Abend noch Platz?", ar: "هل لديكم مكان شاغر الليلة؟" },
+    { de: "Ich habe auf den Namen Hamza reserviert.", ar: "لقد حجزت باسم حمزة." },
+    { de: "Wie lange ist die Wartezeit?", ar: "كم مدة الانتظار؟" },
+    { de: "Können wir uns dorthin setzen?", ar: "هل يمكننا الجلوس هناك؟" },
+    { de: "Ist dieser Tisch frei?", ar: "هل هذه الطاولة شاغرة؟" },
+    { de: "Wir hätten gerne einen ruhigen Tisch.", ar: "نود طاولة هادئة." },
+    { de: "Haben Sie einen Hochstuhl für Kinder?", ar: "هل لديكم كرسي مرتفع للأطفال؟" },
+    { de: "Wir möchten lieber drinnen sitzen.", ar: "نفضل الجلوس بالداخل." },
+    { de: "Können wir die Karte schon mal sehen?", ar: "هل يمكننا رؤية القائمة الآن؟" },
+    { de: "Ist das Restaurant heute voll?", ar: "هل المطعم ممتلئ اليوم؟" },
+    { de: "Gibt es eine Garderobe?", ar: "هل يوجد مكان لتعليق الملابس؟" },
+    { de: "Ich habe meine Reservierung storniert.", ar: "لقد ألغيت حجزي." },
+
+    // الطلبات الخاصة والمكونات (41-80)
+    { de: "Welches Gericht ist am beliebtesten?", ar: "أي طبق هو الأكثر شعبية؟" },
+    { de: "Ist dieses Gericht laktosefrei?", ar: "هل هذا الطبق خالٍ من اللاكتوز؟" },
+    { de: "Ich esse kein Gluten.", ar: "أنا لا آكل الجلوتين." },
+    { de: "Können Sie das ohne Salz zubereiten?", ar: "هل يمكنك تحضير هذا بدون ملح؟" },
+    { de: "Welches Öl verwenden Sie?", ar: "أي زيت تستخدمون؟" },
+    { de: "Ist das Fleisch Halal?", ar: "هل اللحم حلال؟" },
+    { de: "Ich bin Veganer.", ar: "أنا نباتي (خضري)." },
+    { de: "Gibt es eine Kinderkarte?", ar: "هل توجد قائمة طعام للأطفال؟" },
+    { de: "Können wir eine extra Portion Reis haben?", ar: "هل يمكننا الحصول على حصة إضافية من الأرز؟" },
+    { de: "Was ist die Beilage zu diesem Fisch?", ar: "ما هو الطبق الجانبي لهذا السمك؟" },
+    { de: "Ich hätte gerne das Dressing separat.", ar: "أود أن تكون الصلصة (التتبيلة) جانباً." },
+    { de: "Ist das sehr scharf?", ar: "هل هذا حار جداً؟" },
+    { de: "Können Sie es mild machen?", ar: "هل يمكنك جعله غير حار؟" },
+    { de: "Welches Gemüse ist dabei?", ar: "أي نوع خضروات يأتي معه؟" },
+    { de: "Ich möchte das Fleisch gut durchgebraten.", ar: "أريد اللحم مطهواً جيداً (Well done)." },
+
+    // أثناء الوجبة والحوار مع النادل (81-120)
+    { de: "Könnten wir noch etwas Brot haben?", ar: "هل يمكننا الحصول على المزيد من الخبز؟" },
+    { de: "Bringen Sie uns bitte eine Flasche Wasser.", ar: "أحضر لنا زجاجة ماء من فضلك." },
+    { de: "Hat es Ihnen geschmeckt?", ar: "هل أعجبكم الطعام؟" },
+    { de: "Es war alles hervorragend.", ar: "كان كل شيء ممتازاً." },
+    { de: "Könnten Sie uns noch Servietten bringen?", ar: "هل يمكنك إحضار المزيد من المناديل؟" },
+    { de: "Darf ich noch eine Cola bestellen?", ar: "هل يمكنني طلب كولا أخرى؟" },
+    { de: "Wie lange dauert das Hauptgericht?", ar: "كم سيستغرق الطبق الرئيسي؟" },
+    { de: "Das Messer ist nicht sauber.", ar: "السكين ليس نظيفاً." },
+    { de: "Könnte ich eine andere Gabel haben?", ar: "هل يمكنني الحصول على شوكة أخرى؟" },
+    { de: "Das Essen ist leider etwas kalt.", ar: "للأسف الطعام بارد قليلاً." },
+    { de: "Ich habe das Steak medium bestellt.", ar: "لقد طلبت الستيك متوسط الطهي (Medium)." },
+    { de: "Bringen Sie mir bitte die Rechnung.", ar: "أحضر لي الحساب من فضلك." },
+    { de: "Das ist nicht das، was ich bestellt habe.", ar: "ليس هذا ما طلبته." },
+    { de: "Entschuldigung، hier fehlt etwas.", ar: "عذراً، هناك شيء ناقص هنا." },
+    { de: "Können wir die Dessertkarte sehen?", ar: "هل يمكننا رؤية قائمة الحلويات؟" },
+
+    // الحساب والدفع والشكاوى (121-160)
+    { de: "Wir möchten getrennt bezahlen.", ar: "نود الدفع بشكل منفصل." },
+    { de: "Wir zahlen alles zusammen.", ar: "سندفع الكل معاً." },
+    { de: "Ist der Service inbegriffen?", ar: "هل الخدمة مشمولة؟" },
+    { de: "Akzeptieren Sie Apple Pay?", ar: "هل تقبلون الدفع عبر Apple Pay؟" },
+    { de: "Hier stimmt etwas nicht mit der Rechnung.", ar: "هناك خطأ ما في الحساب." },
+    { de: "Ich habe diesen Saft nicht gehabt.", ar: "أنا لم آخذ هذا العصير." },
+    { de: "Geben Sie mir bitte eine Quittung.", ar: "أعطني إيصالاً من فضلك." },
+    { de: "Das war zu teuer.", ar: "كان هذا غالياً جداً." },
+    { de: "Der Service war leider sehr langsam.", ar: "للأسف كانت الخدمة بطيئة جداً." },
+    { de: "Ich möchte den Manager sprechen.", ar: "أريد التحدث مع المدير." },
+    { de: "Es war ein schöner Abend bei Ihnen.", ar: "لقد كانت سهرة جميلة عندكم." },
+    { de: "Wir kommen gerne wieder.", ar: "سنعود بكل سرور." },
+    { de: "Können Sie mir den Rest einpacken?", ar: "هل يمكنك تغليف ما تبقى لي؟" },
+    { de: "Das Trinkgeld ist für Sie.", ar: "هذه الإكرامية لك." },
+    { de: "Behalten Sie das Wechselgeld.", ar: "احتفظ بالباقي." },
+
+    // جمل إضافية متنوعة (161-200)
+    { de: "Wo ist die Bar?", ar: "أين البار؟" },
+    { de: "Gibt es einen Raucherbereich?", ar: "هل توجد منطقة للمدخنين؟" },
+    { de: "Die Aussicht von hier ist toll.", ar: "الإطلالة من هنا رائعة." },
+    { de: "Das Ambiente ist sehr schön.", ar: "الأجواء جميلة جداً." },
+    { de: "Welchen Wein empfehlen Sie zum Fisch?", ar: "أي نبيذ تنصح به مع السمك؟" },
+    { de: "Ist das hausgemachte Limonade?", ar: "هل هذه ليمونادة صنع منزلي؟" },
+    { de: "Ich hätte gerne einen Espresso nach dem Essen.", ar: "أود الحصول على إسبريسو بعد الأكل." },
+    { de: "Gibt es heute ein Buffet?", ar: "هل يوجد بوفيه اليوم؟" },
+    { de: "Alles war perfekt, danke.", ar: "كل شيء كان مثالياً، شكراً." },
+    { de: "Das Restaurant ist sehr empfehlenswert.", ar: "المطعم موصى به بشدة." },
+    { de: "Haben Sie morgen Mittag geöffnet?", ar: "هل أنتم مفتوحون غداً ظهراً؟" },
+    { de: "Ich möchte einen Tisch für die Geburtstagsparty.", ar: "أريد طاولة لحفلة عيد ميلاد." },
+    { de: "Haben Sie vegetarische Pizza?", ar: "هل لديكم بيتزا نباتية؟" },
+    { de: "Wie wird das zubereitet?", ar: "كيف يتم تحضير هذا؟" },
+    { de: "Gibt es WLAN-Passwort?", ar: "هل يوجد كلمة سر للواي فاي؟" },
+    { de: "Das war das beste Essen seit langem.", ar: "كان هذا أفضل طعام أكلته منذ فترة طويلة." },
+    { de: "Vielen Dank für die nette Bedienung.", ar: "شكراً جزيلاً على الخدمة اللطيفة." },
+    { de: "Können Sie uns ein Taxi rufen?", ar: "هل يمكنك استدعاء تاكسي لنا؟" },
+    { de: "Wir haben es eilig.", ar: "نحن في عجلة من أمرنا." },
+    { de: "Einen schönen Tag noch!", ar: "أتمنى لك بقية يوم سعيدة!" }, 
+                    { de: "Stimmt so", breakdown: "Stimmt = صحيح/مضبوط | so = هكذا (تستخدم لإبقاء الباقي كبقشيش)", pron_ar: "شتيمت زو", pron_en: "Shtimt zo", ar: "احتفظ بالباقي (بقشيش)", en: "Keep the change" },
+                    { de: "Haben Sie noch Brot?", breakdown: "Haben = هل لديكم | Sie = حضرتك | noch = المزيد/بعد | Brot = خبز", pron_ar: "هابن زي نوخ بروت؟", pron_en: "Hah-ben zee nokh broht?", ar: "هل لديكم المزيد من الخبز؟", en: "Do you have any more bread?" }
+                ]
+            },
+            "places": {
+                title: "الأماكن والتنزه 🏞️",
+                sentences: [
+                    { de: "Wo ist der Park?", breakdown: "Wo = أين | ist = يكون | der = الـ | Park = حديقة", pron_ar: "فو إيست دير بارك؟", pron_en: "Vo ist dare park?", ar: "أين الحديقة؟", en: "Where is the park?" },
+                    { de: "Wir gehen ins Kino", breakdown: "Wir = نحن | gehen = نذهب | ins = إلى الـ | Kino = سينما", pron_ar: "فير جيهن إينس كينو", pron_en: "Veer geh-hen ins kee-no", ar: "نحن ذاهبون إلى السينما", en: "We are going to the cinema" },
+                    { de: "Ist das Schwimmbad geöffnet?", breakdown: "Ist = هل يكون | das = الـ | Schwimmbad = حمام السباحة | geöffnet = مفتوح", pron_ar: "إيست داس شفيم باد جيئوفنت؟", pron_en: "Ist das shvim-baht ge-urf-net?", ar: "هل حمام السباحة مفتوح؟", en: "Is the swimming pool open?" },
+                    { de: "Wo ist das nächste Museum?", breakdown: "Wo = أين | ist = يكون | das = الـ | nächste = الأقرب/التالي | Museum = متحف", pron_ar: "فو إيست داس نيكسته موزيوم؟", pron_en: "Vo ist das nex-teh moo-zay-oom?", ar: "أين أقرب متحف؟", en: "Where is the nearest museum?" },
+                    { de: "Wie komme ich zum Bahnhof?", breakdown: "Wie = كيف | komme = أصل/آتي | ich = أنا | zum = إلى الـ | Bahnhof = محطة القطار", pron_ar: "في كومه إيش تسوم بان هوف؟", pron_en: "Vee koh-meh ish tsoom bahn-hof?", ar: "كيف أصل إلى محطة القطار؟", en: "How do I get to the train station?" },
+                    { de: "Ist die Bank in der Nähe?", breakdown: "Ist = هل تكون | die = الـ | Bank = بنك | in = في | der = الـ | Nähe = قرب/جوار", pron_ar: "إيست دي بانك إن دير نيهه؟", pron_en: "Ist dee bank in dare nay-heh?", ar: "هل البنك قريب؟", en: "Is the bank nearby?" },
+                    { de: "Ich gehe in den Supermarkt", breakdown: "Ich = أنا | gehe = أذهب | in = إلى | den = الـ | Supermarkt = سوبر ماركت", pron_ar: "إيش جيهه إن دين زوبر ماركت", pron_en: "Ish geh-heh in den zoo-per-markt", ar: "أنا ذاهب إلى السوبر ماركت", en: "I am going to the supermarket" },
+                    { de: "Die Apotheke ist leider geschlossen", breakdown: "Die = الـ | Apotheke = صيدلية | ist = تكون | leider = للأسف | geschlossen = مغلقة", pron_ar: "دي أبوتيكه إيست لايدر جيشلوسن", pron_en: "Dee ah-po-tay-keh ist ly-der ge-shlos-sen", ar: "لأسف الصيدلية مغلقة", en: "The pharmacy is unfortunately closed" },
+                    { de: "Das Hotel ist sehr teuer", breakdown: "Das = الـ | Hotel = فندق | ist = يكون | sehr = جداً | teuer = غالي", pron_ar: "داس هوتيل إيست زير توير", pron_en: "Das ho-tel ist zair toy-er", ar: "الفندق غالي جداً", en: "The hotel is very expensive" },
+                    { de: "Wir spazieren am Fluss", breakdown: "Wir = نحن | spazieren = نتنزه/نتمشى | am = على الـ / بجانب الـ | Fluss = نهر", pron_ar: "فير شباتسيرن أم فلوس", pron_en: "Veer shpah-tsee-ren am floos", ar: "نحن نتنزه بجانب النهر", en: "We are walking by the river" },
+    // الأماكن العامة والاتجاهات (1-40)
+    { de: "Wo ist die Stadtmitte?", ar: "أين وسط المدينة؟" },
+    { de: "Ich suche den Marktplatz.", ar: "أبحث عن ساحة السوق." },
+    { de: "Das Museum ist heute geschlossen.", ar: "المتحف مغلق اليوم." },
+    { de: "Wie komme ich zum Park?", ar: "كيف أصل إلى الحديقة؟" },
+    { de: "Ist das weit von hier?", ar: "هل هذا بعيد من هنا؟" },
+    { de: "Gehen Sie geradeaus.", ar: "اذهب للأمام مباشرة." },
+    { de: "Biegen Sie rechts ab.", ar: "انعطف يميناً." },
+    { de: "An der Ampel links.", ar: "يساراً عند إشارة المرور." },
+    { de: "Hinter dem Gebäude.", ar: "خلف المبنى." },
+    { de: "Gegenüber der Bank.", ar: "مقابل البنك." },
+    { de: "In der Nähe der Universität.", ar: "بالقرب من الجامعة." },
+    { de: "Wo ist die nächste Haltestelle?", ar: "أين أقرب محطة؟" },
+    { de: "Ich brauche einen Stadtplan.", ar: "أحتاج إلى خريطة للمدينة." },
+    { de: "Gibt es hier eine Touristeninformation?", ar: "هل توجد هنا مكتب معلومات سياحية؟" },
+    { de: "Das Rathaus ist sehr alt.", ar: "مبنى البلدية قديم جداً." },
+    { de: "Die Kirche ist eine Sehenswürdigkeit.", ar: "الكنيسة معلم سياحي." },
+    { de: "Der Dom ist beeindruckend.", ar: "الكاتدرائية رائعة." },
+    { de: "Wo kann ich parken?", ar: "أين يمكنني الركن (إيقاف السيارة)؟" },
+    { de: "Der Parkplatz ist voll.", ar: "موقف السيارات ممتلئ." },
+    { de: "Die Straße ist gesperrt.", ar: "الشارع مغلق." },
+    { de: "Es gibt hier viel zu sehen.", ar: "يوجد الكثير لرؤيته هنا." },
+    { de: "Lass uns einen Spaziergang machen.", ar: "لنذهب للتمشي." },
+    { de: "Der Fluss fließt durch die Stadt.", ar: "النهر يتدفق عبر المدينة." },
+    { de: "Die Brücke ist sehr lang.", ar: "الجسور طويلة جداً." },
+    { de: "Ich warte am Brunnen.", ar: "أنا أنتظر عند النافورة." },
+    { de: "Das Schloss liegt auf dem Hügel.", ar: "القصر يقع على التلة." },
+    { de: "Der Turm ist 100 Meter hoch.", ar: "البرج ارتفاعه 100 متر." },
+    { de: "Die Altstadt ist gemütlich.", ar: "البلدة القديمة مريحة/حميمة." },
+    { de: "Dort gibt es viele Cafés.", ar: "هناك توجد الكثير من المقاهي." },
+    { de: "Wir besuchen die Galerie.", ar: "نحن نزور المعرض." },
+    { de: "Der Eintritt ist frei.", ar: "الدخول مجاني." },
+    { de: "Was kostet die Eintrittskarte?", ar: "كم سعر تذكرة الدخول؟" },
+    { de: "Gibt es Studentenrabatt?", ar: "هل يوجد خصم للطلاب؟" },
+    { de: "Die Öffnungszeiten sind von 9 bis 18 Uhr.", ar: "أوقات العمل من 9 صباحاً حتى 6 مساءً." },
+    { de: "Ich mache ein Foto.", ar: "سألطقط صورة." },
+    { de: "Darf man hier fotografieren?", ar: "هل يسمح بالتصوير هنا؟" },
+    { de: "Der Garten ist wunderschön.", ar: "الحديقة جميلة جداً." },
+    { de: "Hier ist es sehr ruhig.", ar: "هنا هادئ جداً." },
+    { de: "Es ist viel Lärm auf der Straße.", ar: "هناك ضجيج كثير في الشارع." },
+    { de: "Die Stadt ist modern.", ar: "المدينة حديثة." },
+
+    // الطبيعة والتنزه (41-80)
+    { de: "Wir gehen im Wald spazieren.", ar: "نحن نتمشى في الغابة." },
+    { de: "Die Luft ist hier so frisch.", ar: "الهواء هنا نقي جداً." },
+    { de: "Wir steigen auf den Berg.", ar: "نحن نصعد الجبل." },
+    { de: "Die Aussicht ist fantastisch.", ar: "الإطلالة رائعة." },
+    { de: "Der See ist glasklar.", ar: "البحيرة صافية كالزجاج." },
+    { de: "Kann man hier schwimmen?", ar: "هل يمكن السباحة هنا؟" },
+    { de: "Wir machen ein Picknick.", ar: "نحن نقوم بنزهة (بيكنك)." },
+    { de: "Hast du die Decke mitgebracht?", ar: "هل أحضرت البطانية؟" },
+    { de: "Wir grillen im Park.", ar: "نحن نشوي في الحديقة." },
+    { de: "Die Sonne scheint hell.", ar: "الشمس تشرق بقوة." },
+    { de: "Es ist ein schöner Tag für einen Ausflug.", ar: "إنه يوم جميل للقيام برحلة." },
+    { de: "Wir mieten ein Fahrrad.", ar: "نحن نستأجر دراجة." },
+    { de: "Der Radweg ist gut ausgebaut.", ar: "مسار الدراجات مجهز جيداً." },
+    { de: "Lass uns ans Meer fahren.", ar: "لنذهب إلى البحر." },
+    { de: "Der Strand ist sandig.", ar: "الشاطئ رملي." },
+    { de: "Ich liebe das Rauschen der Wellen.", ar: "أحب صوت تلاطم الأمواج." },
+    { de: "Wir sammeln Muscheln.", ar: "نحن نجمع الأصداف." },
+    { de: "Die Insel ist bewohnt.", ar: "الجزيرة مأهولة بالسكان." },
+    { de: "Wir machen eine Bootsfahrt.", ar: "نحن نقوم برحلة بالقارب." },
+    { de: "Der Wasserfall ist beeindruckend.", ar: "الشلال رائع." },
+    { de: "Die Vögel singen.", ar: "العصافير تغرد." },
+    { de: "Die Bäume werden grün.", ar: "الأشجار تصبح خضراء." },
+    { de: "Im Herbst sind die Blätter bunt.", ar: "في الخريف تكون الأوراق ملونة." },
+    { de: "Wir wandern durch die Täler.", ar: "نحن نتجول عبر الوديان." },
+    { de: "Der Wanderweg ist markiert.", ar: "مسار المشي عليه علامات." },
+    { de: "Hast du deine Wanderschuhe an?", ar: "هل ترتدي حذاء المشي الخاص بك؟" },
+    { de: "Wir brauchen einen Rucksack.", ar: "نحتاج إلى حقيبة ظهر." },
+    { de: "Vergiss das Wasser nicht.", ar: "لا تنس الماء." },
+    { de: "Wir machen eine Pause.", ar: "نحن نأخذ استراحة." },
+    { de: "Dort oben ist eine Hütte.", ar: "هناك بالأعلى يوجد كوخ." },
+    { de: "Der Sonnenuntergang war magisch.", ar: "غروب الشمس كان ساحراً." },
+    { de: "Es wird langsam dunkel.", ar: "بدأت الدنيا تظلم ببطء." },
+    { de: "Wir müssen zurückgehen.", ar: "يجب أن نعود." },
+    { de: "Haben wir uns verlaufen?", ar: "هل تهنا؟" },
+    { de: "Die Karte zeigt den Weg.", ar: "الخريطة توضح الطريق." },
+    { de: "Der Kompass hilft uns.", ar: "البوصلة تساعدنا." },
+    { de: "Hier gibt es wilde Tiere.", ar: "توجد هنا حيوانات برية." },
+    { de: "Füttern verboten.", ar: "ممنوع الإطعام." },
+    { de: "Die Natur ist schützenswert.", ar: "الطبيعة تستحق الحماية." },
+    { de: "Wir campen am See.", ar: "نحن نخيم عند البحيرة." },
+
+    // في المدينة والترفيه (81-120)
+    { de: "Lass uns ins Kino gehen.", ar: "لنذهب إلى السينما." },
+    { de: "Welcher Film läuft heute?", ar: "أي فيلم يعرض اليوم؟" },
+    { de: "Zwei Karten für die Spätvorstellung.", ar: "تذكرتان للعرض المتأخر." },
+    { de: "Ich mag Actionfilme.", ar: "أحب أفلام الأكشن." },
+    { de: "Das Theaterstück war großartig.", ar: "المسرحية كانت رائعة." },
+    { de: "Wir gehen heute Abend aus.", ar: "نحن سنخرج الليلة." },
+    { de: "Wo ist die nächste Disco?", ar: "أين أقرب ديسكو؟" },
+    { de: "Die Bar hat tolle Cocktails.", ar: "البار لديه كوكتيلات رائعة." },
+    { de: "Wir treffen uns vor dem Kino.", ar: "سنتقابل أمام السينما." },
+    { de: "Bist du pünktlich?", ar: "هل ستأتي في الموعد؟" },
+    { de: "Ich lade dich ein.", ar: "أنا أعزمك." },
+    { de: "Der Zoo ist ein Spaß für Kinder.", ar: "حديقة الحيوان متعة للأطفال." },
+    { de: "Die Elefanten sind riesig.", ar: "الفيلة ضخمة." },
+    { de: "Gibt es hier ein Aquarium?", ar: "هل يوجد هنا حوض أسماك؟" },
+    { de: "Der Freizeitpark ist teuer.", ar: "المنزه (مدينة الملاهي) غالي." },
+    { de: "Ich möchte Achterbahn fahren.", ar: "أريد ركوب الأفعوانية." },
+    { de: "Das Riesenrad bietet eine gute Sicht.", ar: "عجلة الملاهي توفر رؤية جيدة." },
+    { de: "Wir gehen Schlittschuhlaufen.", ar: "نحن نذهب للتزلج على الجليد." },
+    { de: "Im Winter gehen wir skifahren.", ar: "في الشتاء نذهب للتزلج." },
+    { de: "Das Schwimmbad ist beheizt.", ar: "حمام السباحة مدفأ." },
+    { de: "Ich gehe ins Fitnessstudio.", ar: "أنا ذاهب إلى الجيم." },
+    { de: "Die Bibliothek ist ein Ort der Stille.", ar: "المكتبة مكان للهدوء." },
+    { de: "Ich leihe mir ein Buch aus.", ar: "سأستعير كتاباً." },
+    { de: "Der Buchladen hat viele Neuheiten.", ar: "مكتبة بيع الكتب لديها الكثير من المستجدات." },
+    { de: "Das Einkaufszentrum ist riesig.", ar: "مركز التسوق ضخم." },
+    { de: "Ich brauche neue Kleidung.", ar: "أحتاج ملابس جديدة." },
+    { de: "Wo sind die Umkleidekabinen?", ar: "أين غرف القياس؟" },
+    { de: "Das steht dir gut.", ar: "هذا يليق بك." },
+    { de: "Ich nehme dieses Hemd.", ar: "سآخذ هذا القميص." },
+    { de: "Haben Sie das in Größe M?", ar: "هل لديك هذا بمقاس M؟" },
+    { de: "Das ist reduziert.", ar: "هذا عليه تخفيض." },
+    { de: "Ich suche ein Souvenir.", ar: "أبحث عن تذكار." },
+    { de: "Gibt es hier einen Postschalter?", ar: "هل يوجد هنا شباك بريد؟" },
+    { de: "Ich muss ein Paket abschicken.", ar: "يجب أن أرسل طرداً." },
+    { de: "Die Bank ist um die Ecke.", ar: "البنك خلف الزاوية." },
+    { de: "Ich muss Geld abheben.", ar: "يجب أن أسحب مالاً." },
+    { de: "Der Geldautomat ist defekt.", ar: "ماكينة الصراف الآلي معطلة." },
+    { de: "Wo ist die Apotheke?", ar: "أين الصيدلية؟" },
+    { de: "Ich brauche ein Medikament.", ar: "أحتاج دواءً." },
+    { de: "Gute Besserung!", ar: "أتمنى لك الشفاء العاجل!" },
+
+    // السفر والإقامة (121-160)
+    { de: "Ich buche eine Reise.", ar: "أنا أحجز رحلة." },
+    { de: "Das Hotel hat fünf Sterne.", ar: "الفندق خمس نجوم." },
+    { de: "Ich habe ein Zimmer reserviert.", ar: "لقد حجزت غرفة." },
+    { de: "Ein Einzelzimmer mit Frühstück.", ar: "غرفة فردية مع الإفطار." },
+    { de: "Haben Sie ein Doppelzimmer frei?", ar: "هل لديكم غرفة مزدوجة شاغرة؟" },
+    { de: "Ist das Zimmer ruhig?", ar: "هل الغرفة هادئة؟" },
+    { de: "Gibt es eine Klimaanlage?", ar: "هل يوجد تكييف؟" },
+    { de: "Der Fernseher funktioniert nicht.", ar: "التلفزيون لا يعمل." },
+    { de: "Ich brauche ein neues Handtuch.", ar: "أحتاج منشفة جديدة." },
+    { de: "Wann muss ich auschecken?", ar: "متى يجب علي تسجيل الخروج؟" },
+    { de: "Kann ich mein Gepäck hier lassen?", ar: "هل يمكنني ترك أمتعتي هنا؟" },
+    { de: "Der Aufzug ist links.", ar: "المصعد على اليسار." },
+    { de: "Wo ist der Frühstücksraum?", ar: "أين غرفة الإفطار؟" },
+    { de: "Die Minibar ist teuer.", ar: "الثلاجة الصغيرة (مينيبار) غالية." },
+    { de: "Ich möchte mich beschweren.", ar: "أريد تقديم شكوى." },
+    { de: "Der Service ist unhöflich.", ar: "الخدمة غير مهذبة." },
+    { de: "Wir reisen mit dem Zug.", ar: "نحن نسافر بالقطار." },
+    { de: "Der Bahnhof ist weit weg.", ar: "محطة القطار بعيدة." },
+    { de: "Gleis Nummer vier.", ar: "رصيف رقم أربعة." },
+    { de: "Der Zug hat 20 Minuten Verspätung.", ar: "القطار متأخر 20 دقيقة." },
+    { de: "Muss ich umsteigen?", ar: "هل يجب علي تبديل القطار؟" },
+    { de: "Die Verbindung ist gut.", ar: "الربط (المواصلات) جيد." },
+    { de: "Ich habe meinen Anschluss verpasst.", ar: "لقد فاتني موعد التبديل." },
+    { de: "Gute Fahrt!", ar: "رحلة سعيدة (بالسيارة/القطار)!" },
+    { de: "Wir fliegen ab Frankfurt.", ar: "سنطير من فرانكفورت." },
+    { de: "Der Flug dauert zwei Stunden.", ar: "الرحلة تستغرق ساعتين." },
+    { de: "Ich habe nur Handgepäck.", ar: "لدي حقيبة يد فقط." },
+    { de: "Hier ist mein Reisepass.", ar: "ها هو جواز سفري." },
+    { de: "Die Bordkarte, bitte.", ar: "بطاقة الصعود من فضلك." },
+    { de: "Wir landen pünktlich.", ar: "سنهبط في الموعد." },
+    { de: "Wo ist die Gepäckausgabe?", ar: "أين مكان استلام الأمتعة؟" },
+    { de: "Ich nehme ein Taxi zum Hotel.", ar: "سآخذ تاكسي للفندق." },
+    { de: "Fahren Sie mich bitte zu dieser Adresse.", ar: "وصلني من فضلك لهذا العنوان." },
+    { de: "Behalten Sie das Wechselgeld.", ar: "احتفظ بالباقي." },
+    { de: "Wie viel macht das?", ar: "كم الحساب؟" },
+    { de: "Das ist sehr günstig.", ar: "هذا رخيص جداً." },
+    { de: "Ich reise alleine.", ar: "أنا أسافر بمفردي." },
+    { de: "Wir reisen als Gruppe.", ar: "نحن نسافر كمجموعة." },
+    { de: "Ich liebe es zu reisen.", ar: "أحب السفر." },
+    { de: "Die Welt ist groß.", ar: "العالم كبير." },
+
+    // جمل متنوعة للتنزه (161-200)
+    { de: "Das Wetter ist wechselhaft.", ar: "الطقس متقلب." },
+    { de: "Nimm einen Regenschirm mit.", ar: "خذ معك مظلة." },
+    { de: "Es fängt an zu regnen.", ar: "لقد بدأت تمطر." },
+    { de: "Die Sonne kommt raus.", ar: "الشمس بدأت تظهر." },
+    { de: "Es ist windig.", ar: "الجو عاصف/به رياح." },
+    { de: "Wir gehen Schlittschuh laufen.", ar: "نذهب للتزلج على الجليد." },
+    { de: "Lass uns ein Boot mieten.", ar: "لنستأجر قارباً." },
+    { de: "Ich möchte die Aussicht genießen.", ar: "أريد الاستمتاع بالإطلالة." },
+    { de: "Dort drüben ist ein Café.", ar: "هناك يوجد مقهى." },
+    { de: "Ich brauche eine Pause.", ar: "أحتاج استراحة." },
+    { de: "Das war ein langer Tag.", ar: "كان يوماً طويلاً." },
+    { de: "Ich bin müde vom Laufen.", ar: "أنا متعب من المشي." },
+    { de: "Meine Füße tun weh.", ar: "قدماي تؤلماني." },
+    { de: "Können wir uns setzen?", ar: "هل يمكننا الجلوس؟" },
+    { de: "Hier ist es schattig.", ar: "هنا يوجد ظل." },
+    { de: "Die Hitze ist unerträglich.", ar: "الحرارة لا تطاق." },
+    { de: "Morgen soll es schneien.", ar: "من المفترض أن تثلج غداً." },
+    { de: "Wir bauen einen Schneemann.", ar: "نحن نبني رجل ثلج." },
+    { de: "Die Landschaft ist malerisch.", ar: "المناظر الطبيعية خلابة." },
+    { de: "Ich habe viele Souvenirs gekauft.", ar: "اشتريت الكثير من الهدايا التذكارية." },
+    { de: "Wie war dein Wochenende?", ar: "كيف كانت عطلة نهاية الأسبوع؟" },
+    { de: "Ich war in den Bergen.", ar: "كنت في الجبال." },
+    { de: "Wir haben gezeltet.", ar: "لقد خيمنا." },
+    { de: "Das Feuer brennt.", ar: "النار تشتعل." },
+    { de: "Wir singen Lieder.", ar: "نحن نغني أغانٍ." },
+    { de: "Es war ein tolles Erlebnis.", ar: "كانت تجربة رائعة." },
+    { de: "Ich komme gerne wieder.", ar: "سأحب العودة مرة أخرى." },
+    { de: "Die Stadt hat Charme.", ar: "المدينة لها سحر." },
+    { de: "Dort gibt es ein Museum für Technik.", ar: "يوجد هناك متحف للتقنية." },
+    { de: "Wir besuchen das Stadion.", ar: "نحن نزور الاستاد." },
+    { de: "Das Spiel war spannend.", ar: "المباراة كانت حماسية." },
+    { de: "Ich bin ein Fan von dieser Stadt.", ar: "أنا معجب بهذه المدينة." },
+    { de: "Die U-Bahn kommt alle fünf Minuten.", ar: "المترو يأتي كل خمس دقائق." },
+    { de: "Vergiss dein Ticket nicht zu entwerten.", ar: "لا تنس ختم تذكرتك." },
+    { de: "Wo kann ich mein Fahrrad abschließen?", ar: "أين يمكنني قفل دراجتي؟" },
+    { de: "Die Brücke ist beleuchtet.", ar: "الجسر مضاء." },
+    { de: "Nachtspaziergänge sind schön.", ar: "التمشية الليلية جميلة." },
+    { de: "Ich fühle mich hier sicher.", ar: "أشعر بالأمان هنا." },
+    { de: "Danke für die Führung.", ar: "شكراً على الجولة." },
+    { de: "Es war mir ein Vergnügen.", ar: "كان من دواعي سروري." }, 
+ { de: "Die Stadtmitte ist schön", breakdown: "Die = الـ | Stadtmitte = وسط المدينة | ist = يكون | schön = جميل", pron_ar: "دي شتادت ميته إيست شون", pron_en: "Dee shtat-mit-teh ist shorn", ar: "وسط المدينة جميل", en: "The city center is beautiful" }
+                ]
+            },
+            "education": {
+                title: "المدارس والتعليم 📚",
+                sentences: [
+                    { de: "Ich lerne Deutsch", breakdown: "Ich = أنا | lerne = أتعلم | Deutsch = الألمانية", pron_ar: "إيش ليرنه دويتش", pron_en: "Ish lair-neh Doych", ar: "أنا أتعلم الألمانية", en: "I am learning German" },
+                    { de: "Wo ist die Universität?", breakdown: "Wo = أين | ist = تكون | die = الـ | Universität = جامعة", pron_ar: "فو إيست دي أونيفرسيتيت؟", pron_en: "Vo ist dee oo-nee-ver-zee-tate?", ar: "أين الجامعة؟", en: "Where is the university?" },
+                    { de: "Ich mache meine Hausaufgaben", breakdown: "Ich = أنا | mache = أفعل/أقوم بـ | meine = لي (ملكي للجمع) | Hausaufgaben = الواجبات المنزلية", pron_ar: "إيش ماخه ماينى هاوس أوف جابن", pron_en: "Ish mah-kheh my-neh hows-ouf-gah-ben", ar: "أنا أقوم بعمل واجباتي المدرسية", en: "I am doing my homework" },
+                    { de: "Der Lehrer erklärt die Lektion", breakdown: "Der = الـ | Lehrer = معلم | erklärt = يشرح | die = الـ | Lektion = درس", pron_ar: "دير ليرر إيركليرت دي ليكتسيون", pron_en: "Dare lay-rer air-klairt dee lek-tsee-ohn", ar: "المعلم يشرح الدرس", en: "The teacher explains the lesson" },
+                    { de: "Das Buch ist sehr interessant", breakdown: "Das = الـ | Buch = كتاب | ist = يكون | sehr = جداً | interessant = ممتع/مثير للاهتمام", pron_ar: "داس بوخ إيست زير إنترسانت", pron_en: "Das bookh ist zair in-ter-es-sant", ar: "الكتاب ممتع جداً", en: "The book is very interesting" },
+                    { de: "Wann beginnt der Unterricht?", breakdown: "Wann = متى | beginnt = يبدأ | der = الـ | Unterricht = الحصة/الدرس", pron_ar: "فان بيجينت دير أونترريشت؟", pron_en: "Van be-gint dare oon-ter-rikht?", ar: "متى يبدأ الدرس؟", en: "When does the class start?" },
+                    { de: "Ich brauche einen Stift und Papier", breakdown: "Ich = أنا | brauche = أحتاج | einen = أداة نكرة | Stift = قلم | und = و | Papier = ورق", pron_ar: "إيش براوخه أينن شتيفت أوند بابير", pron_en: "Ish brow-kheh i-nen shtift oond pah-peer", ar: "أحتاج إلى قلم وورق", en: "I need a pen and paper" },
+                    { de: "Die Prüfung ist morgen", breakdown: "Die = الـ | Prüfung = امتحان | ist = يكون | morgen = غداً", pron_ar: "دي بروفونج إيست مورجن", pron_en: "Dee proo-foong ist mor-gen", ar: "الامتحان غداً", en: "The exam is tomorrow" },
+                    { de: "Ich habe eine Frage", breakdown: "Ich = أنا | habe = عندي/لدي | eine = أداة نكرة | Frage = سؤال", pron_ar: "إيش هابه آينه فراجه", pron_en: "Ish hah-beh i-neh frah-geh", ar: "لدي سؤال", en: "I have a question" },
+                    { de: "Die Bibliothek ist leise", breakdown: "Die = الـ | Bibliothek = مكتبة | ist = تكون | leise = هادئة", pron_ar: "دي بيبليوتيك إيست لايزه", pron_en: "Dee bib-lee-o-take ist ly-zeh", ar: "المكتبة هادئة", en: "The library is quiet" }
+                ]
+            },
+            "transport": {
+                title: "المواصلات والسفر ✈️",
+                sentences: [
+                    { de: "Wann fährt der Zug ab?", breakdown: "Wann = متى | fährt...ab = يغادر/ينطلق (فعل منفصل) | der = الـ | Zug = قطار", pron_ar: "فان فيرت دير تسوج أب؟", pron_en: "Van fairt dare tsoog ap?", ar: "متى يغادر القطار؟", en: "When does the train leave?" },
+                    { de: "Ich brauche ein Ticket", breakdown: "Ich = أنا | brauche = أحتاج | ein = أداة نكرة | Ticket = تذكرة", pron_ar: "إيش براوخه أين تيكيت", pron_en: "Ish brow-kheh ine tik-ket", ar: "أحتاج إلى تذكرة", en: "I need a ticket" },
+                    { de: "Wo ist der Flughafen?", breakdown: "Wo = أين | ist = يكون | der = الـ | Flughafen = مطار", pron_ar: "فو إيست دير فلوج هافن؟", pron_en: "Vo ist dare floog-hah-fen?", ar: "أين المطار؟", en: "Where is the airport?" },
+                    { de: "Der Bus hat leider Verspätung", breakdown: "Der = الـ | Bus = حافلة | hat = تمتلك/لديها | leider = للأسف | Verspätung = تأخير", pron_ar: "دير بوس هات لايدر فيرشبِتونج", pron_en: "Dare boos hat ly-der fair-shpay-toong", ar: "للأسف الحافلة متأخرة", en: "The bus is unfortunately delayed" },
+                    { de: "Wo ist die nächste Haltestelle?", breakdown: "Wo = أين | ist = تكون | die = الـ | nächste = القادمة/التالية | Haltestelle = محطة توقف", pron_ar: "فو إيست دي نيكسته هالته شتيلى؟", pron_en: "Vo ist dee nex-teh hal-teh-shtel-leh?", ar: "أين المحطة القادمة؟", en: "Where is the next stop?" },
+                    { de: "Ich möchte nach Berlin fahren", breakdown: "Ich = أنا | möchte = أريد/أرغب | nach = إلى | Berlin = برلين | fahren = أسافر/أقود", pron_ar: "إيش موشتى ناخ برلين فارن", pron_en: "Ish mosh-teh nakh Bair-leen fah-ren", ar: "أريد السفر إلى برلين", en: "I want to travel to Berlin" },
+                    { de: "Von welchem Gleis fährt der Zug ab?", breakdown: "Von = من | welchem = أي | Gleis = رصيف قطار | fährt...ab = يغادر | der = الـ | Zug = قطار", pron_ar: "فون فيلشم جلايس فيرت دير تسوج أب؟", pron_en: "Fon vel-shem glise fairt dare tsoog ap?", ar: "من أي رصيف يغادر القطار؟", en: "From which platform does the train leave?" },
+                    { de: "Ein Ticket einfach, bitte", breakdown: "Ein = أداة نكرة | Ticket = تذكرة | einfach = اتجاه واحد (بسيط) | bitte = من فضلك", pron_ar: "أين تيكيت أينفاخ، بيته", pron_en: "Ine tik-ket ine-fakh, bit-teh", ar: "تذكرة ذهاب فقط، من فضلك", en: "A single ticket, please" },
+                    { de: "Hält dieser Zug in München?", breakdown: "Hält = هل يتوقف | dieser = هذا | Zug = قطار | in = في | München = ميونخ", pron_ar: "هيلت ديزر تسوج إن ميونشن؟", pron_en: "Helt dee-zer tsoog in Moon-shen?", ar: "هل يتوقف هذا القطار في ميونخ؟", en: "Does this train stop in Munich?" },
+                    { de: "Ich rufe ein Taxi", breakdown: "Ich = أنا | rufe = أتصل بـ / أطلب | ein = أداة نكرة | Taxi = سيارة أجرة", pron_ar: "إيش روفه أين تاكسي", pron_en: "Ish roo-feh ine tak-see", ar: "سأطلب سيارة أجرة", en: "I am calling a taxi" }
+                ]
+            },
+            "tech": {
+                title: "التقنية والبرمجة 💻",
+                sentences: [
+                    { de: "Ich bin Programmierer", breakdown: "Ich = أنا | bin = أكون | Programmierer = مبرمج", pron_ar: "إيش بين بروجراميرر", pron_en: "Ish bin pro-gram-mee-rer", ar: "أنا مبرمج", en: "I am a programmer" },
+                    { de: "Mein Computer ist kaputt", breakdown: "Mein = لي (ملكي) | Computer = حاسوب | ist = يكون | kaputt = معطل/مكسور", pron_ar: "ماين كمبيوتر إيست كابوت", pron_en: "Mine kom-pyoo-ter ist kah-poot", ar: "حاسوبي معطل", en: "My computer is broken" },
+                    { de: "Ich schreibe einen Code", breakdown: "Ich = أنا | schreibe = أكتب | einen = أداة نكرة | Code = كود برمجي", pron_ar: "إيش شريبه أينن كود", pron_en: "Ish shry-beh i-nen kohd", ar: "أنا أكتب كوداً", en: "I am writing a code" },
+                    { de: "Die Website funktioniert nicht", breakdown: "Die = الـ | Website = موقع إلكتروني | funktioniert = يعمل | nicht = أداة نفي (لا)", pron_ar: "دي فيبسايت فونكتسيونيرت نيشت", pron_en: "Dee vep-site foonk-tsee-o-neert nikht", ar: "الموقع الإلكتروني لا يعمل", en: "The website is not working" },
+                    { de: "Ich brauche das WLAN-Passwort", breakdown: "Ich = أنا | brauche = أحتاج | das = الـ | WLAN-Passwort = كلمة مرور الواي فاي", pron_ar: "إيش براوخه داس فيلان-باسفورت", pron_en: "Ish brow-kheh das Vay-lan-pas-vort", ar: "أحتاج إلى كلمة مرور الواي فاي", en: "I need the WiFi password" },
+                    { de: "Mein Akku ist fast leer", breakdown: "Mein = لي | Akku = بطارية | ist = تكون | fast = تقريباً | leer = فارغة", pron_ar: "ماين أكو إيست فاست لير", pron_en: "Mine ah-koo ist fast lare", ar: "بطاريتي فارغة تقريباً", en: "My battery is almost empty" },
+                    { de: "Wo ist das Ladegerät?", breakdown: "Wo = أين | ist = يكون | das = الـ | Ladegerät = شاحن", pron_ar: "فو إيست داس لاده جيريت؟", pron_en: "Vo ist das lah-deh-ge-rate?", ar: "أين الشاحن؟", en: "Where is the charger?" },
+                    { de: "Ich öffne die Anwendung", breakdown: "Ich = أنا | öffne = أفتح | die = الـ | Anwendung = تطبيق", pron_ar: "إيش أوفنه دي أنفيندونج", pron_en: "Ish urf-neh dee an-ven-doong", ar: "أنا أفتح التطبيق", en: "I open the application" },
+                    { de: "Ich programmiere mit Dart und Flutter", breakdown: "Ich = أنا | programmiere = أبرمج | mit = بـ/مع | Dart = لغة دارت | und = و | Flutter = فلاتر", pron_ar: "إيش بروجراميره ميت دارت أوند فلاتر", pron_en: "Ish pro-gram-mee-reh mit Dart oond Flut-ter", ar: "أنا أبرمج باستخدام دارت وفلاتر", en: "I program with Dart and Flutter" },
+                    { de: "Der Code hat einen Fehler", breakdown: "Der = الـ | Code = كود | hat = يمتلك/به | einen = أداة نكرة | Fehler = خطأ", pron_ar: "دير كود هات أينن فيلير", pron_en: "Dare kohd hat i-nen fay-ler", ar: "الكود يحتوي على خطأ", en: "The code has an error" },
+                    { de: "Ich lade die Datei herunter", breakdown: "Ich = أنا | lade...herunter = أقوم بتنزيل (فعل منفصل) | die = الـ | Datei = ملف", pron_ar: "إيش لاده دي داتاي هيرونتر", pron_en: "Ish lah-deh dee dah-tie hay-roon-ter", ar: "أنا أقوم بتنزيل الملف", en: "I am downloading the file" },
+                    { de: "Die Tastatur ist neu", breakdown: "Die = الـ | Tastatur = لوحة مفاتيح | ist = تكون | neu = جديدة", pron_ar: "دي تاستاتور إيست نوي", pron_en: "Dee tas-tah-toor ist noy", ar: "لوحة المفاتيح جديدة", en: "The keyboard is new" }
+                ]
+            }
+        };
+
+        /* =========================================
+           تحميل الكلمات المضافة من المستخدم (localStorage)
+           ========================================= */
+        function loadCustomWords() {
+            let customWords = JSON.parse(localStorage.getItem('germanAppCustomWords')) || [];
+            customWords.forEach(custom => {
+                if(data[custom.category]) {
+                    data[custom.category].sentences.push(custom.wordData);
+                }
+            });
+        }
+        loadCustomWords();
+
+        /* =========================================
+           دالة بناء الأقسام وتحديث العدادات
+           ========================================= */
+        function renderCategories() {
+            const container = document.getElementById('categories-container');
+            let categoriesHtml = '';
+            let globalTotal = 0;
+
+            for (let key in data) {
+                let categoryCount = data[key].sentences.length;
+                globalTotal += categoryCount;
+
+                categoriesHtml += `
+                    <div class="card" onclick="openModal('${key}')">
+                        <h3>${data[key].title}</h3>
+                        <p>عرض الجمل 🚀</p>
+                        <div class="category-count-badge">📚 ${categoryCount} جملة</div>
+                    </div>`;
+            }
+            container.innerHTML = categoriesHtml;
+            document.getElementById('global-count').innerText = globalTotal;
+        }
+
+        // تشغيل الدالة لأول مرة عند فتح الصفحة
+        renderCategories();
+
+        /* =========================================
+           التحكم في النافذة المنبثقة (Modal) لعرض الجمل
+           ========================================= */
+        const modal = document.getElementById('sentences-modal');
+        
+        function openModal(categoryKey) {
+            const category = data[categoryKey];
+            document.getElementById('modal-title').textContent = category.title; 
+            
+            let html = '';
+            category.sentences.forEach(item => {
+                let safeText = item.de.replace(/'/g, "\\'");
+                
+                let breakdownHtml = item.breakdown ? `
+                    <div class="breakdown-group">
+                        <span>🧩 تفكيك:</span> ${item.breakdown}
+                    </div>
+                ` : '';
+
+                html += `
+                    <div class="sentence-item">
+                        <div class="sentence-text-container">
+                            <div class="german-text">${item.de}</div>
+                            ${breakdownHtml}
+                            <div class="pronunciation-group">
+                                <span class="pronunciation-ar">🗣️ النطق: ${item.pron_ar}</span>
+                                <span class="pronunciation-en">| Pronunciation: ${item.pron_en}</span>
+                            </div>
+                            <div class="translation-group">
+                                <span class="arabic-text">🇪🇬 ${item.ar}</span>
+                                <span class="english-text">🇬🇧 ${item.en}</span>
+                            </div>
+                        </div>
+                        <button class="speak-btn" onclick="speakText('${safeText}')">🔊</button>
+                    </div>
+                `;
+            });
+            document.getElementById('sentences-list').innerHTML = html; 
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+            if('speechSynthesis' in window) window.speechSynthesis.cancel();
+        }
+
+        /* =========================================
+           نظام إضافة الكلمات (Form)
+           ========================================= */
+        const addWordModal = document.getElementById('add-word-modal');
+        
+        function openAddWordModal() {
+            const selectCategory = document.getElementById('new-category');
+            selectCategory.innerHTML = '<option value="" disabled selected>اختر القسم المناسب...</option>';
+            for (let key in data) {
+                selectCategory.innerHTML += `<option value="${key}">${data[key].title}</option>`;
+            }
+            addWordModal.style.display = 'flex';
+        }
+
+        function closeAddWordModal() {
+            addWordModal.style.display = 'none';
+        }
+
+        function submitNewWord(event) {
+            event.preventDefault(); 
+            
+            let category = document.getElementById('new-category').value;
+            let wordData = {
+                de: document.getElementById('new-de').value,
+                breakdown: document.getElementById('new-breakdown').value,
+                pron_ar: document.getElementById('new-pron-ar').value,
+                pron_en: document.getElementById('new-pron-en').value,
+                ar: document.getElementById('new-ar').value,
+                en: document.getElementById('new-en').value
+            };
+
+            data[category].sentences.push(wordData);
+            
+            // تحديث واجهة الأقسام والعدادات فوراً
+            renderCategories();
+
+            // تحديث قائمة الامتحان
+            allSentences.push(wordData);
+
+            let customWords = JSON.parse(localStorage.getItem('germanAppCustomWords')) || [];
+            customWords.push({ category: category, wordData: wordData });
+            localStorage.setItem('germanAppCustomWords', JSON.stringify(customWords));
+
+            document.getElementById('add-word-form').reset();
+            closeAddWordModal();
+            
+            alert("عاش جداً! 👏 تمت إضافة جملتك بنجاح والعدادات اتحدثت.");
+        }
+
+        window.onclick = function(event) {
+            if (event.target == modal) closeModal();
+            if (event.target == addWordModal) closeAddWordModal();
+        }
+
+        /* =========================================
+           نظام الامتحان (التحدي)
+           ========================================= */
+        let allSentences = [];
+        for (let key in data) {
+            allSentences = allSentences.concat(data[key].sentences);
+        }
+
+        const TOTAL_QUESTIONS = 50; 
+        let currentQuestionNumber = 0;
+        let sessionScore = 0;
+        let currentCorrectAnswer = null;
+        
+        let globalScore = parseInt(localStorage.getItem('germanAppScore')) || 0;
+        document.getElementById('score-display').textContent = globalScore;
+
+        function startQuizSession() {
+            if (allSentences.length < 3) return;
+            currentQuestionNumber = 0;
+            sessionScore = 0;
+            document.getElementById('quiz-progress-container').style.display = 'block';
+            loadNextQuestion();
+        }
+
+        function loadNextQuestion() {
+            if (currentQuestionNumber >= TOTAL_QUESTIONS) {
+                endQuizSession();
+                return;
+            }
+
+            currentQuestionNumber++;
+            
+            let progressPercent = ((currentQuestionNumber - 1) / TOTAL_QUESTIONS) * 100;
+            document.getElementById('quiz-progress-fill').style.width = `${progressPercent}%`;
+
+            let correctIndex = Math.floor(Math.random() * allSentences.length);
+            let correctSentence = allSentences[correctIndex];
+            currentCorrectAnswer = correctSentence.de;
+
+            let wrong1, wrong2;
+            do { wrong1 = allSentences[Math.floor(Math.random() * allSentences.length)]; } while (wrong1.de === correctSentence.de);
+            do { wrong2 = allSentences[Math.floor(Math.random() * allSentences.length)]; } while (wrong2.de === correctSentence.de || wrong2.de === wrong1.de);
+
+            let options = [correctSentence, wrong1, wrong2].sort(() => Math.random() - 0.5);
+
+            document.getElementById('quiz-feedback').innerHTML = '';
+            document.getElementById('next-btn-container').innerHTML = '';
+            
+            document.getElementById('quiz-content').innerHTML = `
+                <div class="question-counter">السؤال ${currentQuestionNumber} من ${TOTAL_QUESTIONS}</div>
+                <div class="quiz-question">كيف تقول بالألمانية:<span>"${correctSentence.ar}"</span></div>
+            `;
+            
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = '';
+            
+            options.forEach(opt => {
+                let btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.dataset.answer = opt.de; 
+                
+                let textSpan = document.createElement('span');
+                textSpan.textContent = opt.de; 
+                
+                let audioBtn = document.createElement('button');
+                audioBtn.className = 'inline-audio-btn';
+                audioBtn.textContent = '🔊';
+                audioBtn.onclick = (e) => {
+                    e.stopPropagation(); 
+                    speakText(opt.de);
+                };
+
+                btn.appendChild(textSpan);
+                btn.appendChild(audioBtn);
+                
+                btn.onclick = () => checkAnswer(btn, opt.de);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(buttonElement, selectedAnswer) {
+            let allButtons = document.querySelectorAll('.option-btn');
+            allButtons.forEach(btn => btn.disabled = true);
+
+            let feedback = document.getElementById('quiz-feedback');
+            
+            if (selectedAnswer === currentCorrectAnswer) {
+                buttonElement.classList.add('correct-answer');
+                feedback.innerHTML = '<div style="color: var(--success);">إجابة صحيحة! 👏</div>';
+                sessionScore++;
+                globalScore++;
+                localStorage.setItem('germanAppScore', globalScore);
+                document.getElementById('score-display').textContent = globalScore;
+                speakText(currentCorrectAnswer); 
+            } else {
+                buttonElement.classList.add('wrong-answer');
+                feedback.innerHTML = `<div style="color: var(--danger);">إجابة خاطئة! الإجابة الصحيحة هي: <br><strong>${currentCorrectAnswer}</strong></div>`;
+                
+                allButtons.forEach(btn => {
+                    if(btn.dataset.answer === currentCorrectAnswer) { 
+                        btn.classList.add('correct-answer');
+                    }
+                });
+            }
+
+            document.getElementById('next-btn-container').innerHTML = `
+                <button class="quiz-btn" onclick="loadNextQuestion()">السؤال التالي ➡️</button>
+            `;
+        }
+
+        function endQuizSession() {
+            document.getElementById('quiz-progress-fill').style.width = '100%';
+            document.getElementById('quiz-options').innerHTML = '';
+            document.getElementById('quiz-feedback').innerHTML = '';
+            document.getElementById('next-btn-container').innerHTML = '';
+            
+            let message = sessionScore >= (TOTAL_QUESTIONS * 0.8) ? "أداء أسطوري! أنت بطل حقيقي 🏆" : "استمر في التدريب، هتبقى أحسن! 💪";
+
+            document.getElementById('quiz-content').innerHTML = `
+                <div class="quiz-question" style="font-size: 2em; color: var(--ger-gold);">انتهى التحدي! 🎉</div>
+                <p style="font-size: 1.5em; font-weight: bold;">نتيجتك: ${sessionScore} / ${TOTAL_QUESTIONS}</p>
+                <p style="font-size: 1.2em; color: var(--ger-red);">${message}</p>
+                <button class="quiz-btn" onclick="startQuizSession()">إعادة التحدي 🔄</button>
+            `;
+        }
+    </script>
+</body>
+</html>
